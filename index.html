@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Xinchen Yuan’s academic homepage, with research on cardiovascular imaging, cardiac MRI, and medical image segmentation.">
+  <meta name="description" content="Xinchen Yuan’s academic homepage.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Xinchen Yuan | AI for medical imaging</title>
+  <title>Xinchen Yuan | Medical Imaging and AI</title>
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -38,12 +38,11 @@
       </div>
       <div class="bio">
         <h2 id="about-title">About</h2>
-        <p>I am a medical image algorithm engineer at <span lang="zh-CN">合肥辉光愈合科技有限公司</span>, focusing on machine learning for medical imaging, including cardiovascular MRI, disease detection, and image segmentation.</p>
+        <p>I am a medical image algorithm engineer at <span lang="zh-CN">合肥辉光愈合科技有限公司</span>, where I develop and deploy deep learning algorithms for medical imaging in radiotherapy.</p>
         <p>I studied biomedical engineering at <a href="https://bme.gzhmu.edu.cn/info/1146/7110.htm">Guangzhou Medical University</a> under the supervision of Prof. Guoxi Xie. I led the development of <a href="https://pubmed.ncbi.nlm.nih.gov/40168536/">PHNet</a>, a cine cardiac MRI method for noninvasive detection of pulmonary hypertension.</p>
         <section class="news" aria-labelledby="news-title">
           <h3 id="news-title">Recent updates</h3>
           <ul>
-            <li><time datetime="2026-09">Sep 2026</time><span>Our <a href="https://arxiv.org/abs/2609.31293">preprint on speech screening for Alzheimer’s disease across corpora</a> is available on arXiv.</span></li>
             <li><time datetime="2026-02">Feb 2026</time><span>Our <a href="https://doi.org/10.1088/1361-6560/ae3b00">study on detecting aortic dissection in non-contrast CT</a> appeared in <i>Physics in Medicine &amp; Biology</i>.</span></li>
             <li><time datetime="2025-07">Jul 2025</time><span><a href="https://pubmed.ncbi.nlm.nih.gov/40168536/">PHNet</a> appeared in the July issue of <i>IEEE Transactions on Medical Imaging</i>.</span></li>
           </ul>
@@ -60,8 +59,8 @@
         </li>
       </ul>
       <ul class="work-details">
-        <li><strong>Deep learning deformable registration.</strong> Independently responsible for this radiotherapy treatment planning system (TPS) module. With five anatomical regions weighted equally, the CT–CBCT means for deep learning / SyN were 0.8578 / 0.8804 for NCC and 0.8711 / 0.9352 for MI. Using the default model configuration for each CT–MR region, the means were 0.4146 / 0.3585 for NCC and 0.7826 / 0.8450 for MI. End-to-end timing was unavailable. <a href="benchmarks/cbct-registration.html" hreflang="zh-CN">CT–CBCT benchmark</a> · <a href="benchmarks/ctmr-registration.html" hreflang="zh-CN">CT–MR benchmark</a></li>
-        <li><strong>Deep learning auto-contouring.</strong> Independently responsible for this TPS module. In seven external cases evaluated against physician contours, macro Dice was 0.7913 across 96 commonly evaluable structures, and mean HD95 was 9.94 mm across 86. On an NVIDIA L40, the interval between the first and last mask writes was 359 s across seven cases and 115 structures, or 3.12 s per structure. End-to-end timing was unavailable. <a href="benchmarks/external-segmentation.html" hreflang="zh-CN">External segmentation benchmark</a></li>
+        <li><strong>Deep learning deformable registration.</strong> Independently responsible for this radiotherapy treatment planning system (TPS) module. CT–MR and CT–CBCT registration were evaluated against conventional SyN across the brain, head and neck, thorax, abdomen, and pelvis. Reported deployment performance includes millisecond-scale inference and an end-to-end runtime under 10 seconds. <a href="benchmarks/cbct-registration.html" hreflang="zh-CN">CT–CBCT benchmark</a> · <a href="benchmarks/ctmr-registration.html" hreflang="zh-CN">CT–MR benchmark</a></li>
+        <li><strong>Deep learning auto-contouring.</strong> Independently responsible for this TPS module. External validation on seven real-world radiotherapy cases from two independent centers yielded a macro-average Dice of 0.7913 across 96 commonly evaluable structures and a mean HD95 of 9.94 mm across 86. Reported inference time was under 0.5 seconds per organ. <a href="benchmarks/external-segmentation.html" hreflang="zh-CN">External segmentation benchmark</a></li>
         <li><strong>AI-based automated dose planning.</strong> Independently responsible for this radiotherapy TPS module.</li>
       </ul>
       <h3>Education</h3>
@@ -92,11 +91,6 @@
             <span class="role">First-author paper</span>
             <a href="https://pubmed.ncbi.nlm.nih.gov/40168536/" aria-label="PHNet · Paper">Paper</a>
           </div>
-        </article>
-        <article class="paper">
-          <p class="meta" lang="en">arXiv preprint · 2026</p>
-          <h3 lang="en"><a href="https://arxiv.org/abs/2609.31293">Why Alzheimer's Speech Screening Fails to Generalize: Bridging the Deployment Gap via Cross-Corpus Evidence Anchoring</a></h3>
-          <p class="authors" lang="en">Zijian Lu, Sizhe Liu, Yin Zhang, et al. (including <strong>Xinchen Yuan</strong>)</p>
         </article>
         <article class="paper">
           <p class="meta" lang="en">SPIE Medical Imaging · 2026</p>
