@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对照深度学习形变配准与 SyN，汇总结构重叠评估及 GPU 计算耗时。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>CT–CBCT 形变配准对比看板 | 袁心辰</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="wrap benchmark">
+    <p class="benchmark-back"><a href="../zh.html#experience">返回工作经历</a> · <a href="../index.html#experience" lang="en">English homepage</a></p>
+    <h1>CT–CBCT 形变配准对比看板</h1>
+    <p>对照深度学习形变配准与 SyN，汇总结构重叠评估及 GPU 计算耗时。</p>
+    <div class="table-scroll" role="region" aria-label="结构重叠与边界距离" tabindex="0">
+      <table>
+        <caption>结构重叠与边界距离</caption>
+        <thead><tr><th scope="col">部位</th><th scope="col">例数</th><th scope="col">SyN Dice</th><th scope="col">深度学习 Dice</th><th scope="col">SyN HD95（mm）</th><th scope="col">深度学习 HD95（mm）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">腹部</th><td>8</td><td>0.8766</td><td>0.8636</td><td>4.16</td><td>4.79</td></tr>
+<tr><th scope="row">盆腔</th><td>10</td><td>0.8982</td><td>0.9087</td><td>4.68</td><td>4.21</td></tr>
+<tr><th scope="row">胸部</th><td>10</td><td>0.9562</td><td>0.9620</td><td>2.97</td><td>2.71</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div class="table-scroll" role="region" aria-label="GPU 计算耗时" tabindex="0">
+      <table>
+        <caption>GPU 计算耗时</caption>
+        <thead><tr><th scope="col">部位</th><th scope="col">深度学习计时例数</th><th scope="col">SyN 计时例数</th><th scope="col">SyN 求解（秒）</th><th scope="col">网络前向（秒）</th><th scope="col">耗时比（SyN / 网络）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">腹部</th><td>10</td><td>8</td><td>4.976</td><td>1.278</td><td>3.89×</td></tr>
+<tr><th scope="row">盆腔</th><td>10</td><td>10</td><td>3.375</td><td>1.632</td><td>2.07×</td></tr>
+<tr><th scope="row">胸部</th><td>10</td><td>10</td><td>9.696</td><td>1.028</td><td>9.43×</td></tr>
+<tr><th scope="row">头颈</th><td>49</td><td>52</td><td>1.945</td><td>0.218</td><td>8.92×</td></tr>
+<tr><th scope="row">脑部</th><td>33</td><td>36</td><td>28.052</td><td>0.431</td><td>65.11×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>统计口径</h2>
+    <ul class="benchmark-notes">
+      <li>Dice 越高越好。HD95 为第 95 百分位 Hausdorff 距离，越低越好。盆腔与胸部两项指标均有改善，腹部两项指标由 SyN 领先。</li>
+<li>腹部、盆腔、胸部的 CT 掩膜来自自动勾画，CBCT 参考掩膜由 SyN 传播得到，因此结构重叠评估的参考掩膜与对照方法有关联。</li>
+<li>腹部、盆腔和胸部的 SyN 耗时来自 RTX A6000 上的 CUDA 重测，精度来自历史对照批次。头颈和脑部采用历史 SyN GPU 求解时间，深度学习采用 RTX A6000 的 ONNX CUDA 网络前向。两种方法的计时样本数可能不同。</li>
+<li>前向和求解耗时仅反映核心计算环节，头颈和脑部仅在此表中展示耗时。</li>
+    </ul>
+  </main>
+</body>
+</html>

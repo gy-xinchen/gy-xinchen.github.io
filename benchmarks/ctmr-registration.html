@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按原评估的默认模型深度，汇总深度学习方法与 ANTs SyN 的配准指标和计算耗时。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>CT–MR 形变配准对比看板 | 袁心辰</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="wrap benchmark">
+    <p class="benchmark-back"><a href="../zh.html#experience">返回工作经历</a> · <a href="../index.html#experience" lang="en">English homepage</a></p>
+    <h1>CT–MR 形变配准对比看板</h1>
+    <p>按原评估的默认模型深度，汇总深度学习方法与 ANTs SyN 的配准指标和计算耗时。</p>
+    <div class="table-scroll" role="region" aria-label="结构重叠与边界距离" tabindex="0">
+      <table>
+        <caption>结构重叠与边界距离</caption>
+        <thead><tr><th scope="col">部位</th><th scope="col">例数</th><th scope="col">SyN Dice</th><th scope="col">深度学习 Dice</th><th scope="col">SyN HD95（mm）</th><th scope="col">深度学习 HD95（mm）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">腹部</th><td>10</td><td>0.6590</td><td>0.6219</td><td>7.09</td><td>7.03</td></tr>
+<tr><th scope="row">盆腔</th><td>10</td><td>0.7067</td><td>0.8381</td><td>9.89</td><td>6.93</td></tr>
+<tr><th scope="row">胸部</th><td>10</td><td>0.9269</td><td>0.9167</td><td>9.17</td><td>9.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div class="table-scroll" role="region" aria-label="核心计算耗时" tabindex="0">
+      <table>
+        <caption>核心计算耗时</caption>
+        <thead><tr><th scope="col">部位</th><th scope="col">默认深度</th><th scope="col">例数</th><th scope="col">ANTs SyN（秒）</th><th scope="col">网络 GPU 前向（秒）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">腹部</th><td>d5</td><td>10</td><td>11.269</td><td>0.120</td></tr>
+<tr><th scope="row">盆腔</th><td>d1</td><td>10</td><td>16.902</td><td>0.129</td></tr>
+<tr><th scope="row">胸部</th><td>d5</td><td>10</td><td>8.246</td><td>0.094</td></tr>
+<tr><th scope="row">头颈</th><td>d1</td><td>10</td><td>5.469</td><td>0.099</td></tr>
+<tr><th scope="row">脑部</th><td>d1</td><td>10</td><td>6.572</td><td>0.128</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>统计口径</h2>
+    <ul class="benchmark-notes">
+      <li>Dice 和 HD95 对比适用于腹部、盆腔、胸部。脑部和头颈没有对应的结构重叠指标。盆腔的深度学习方法两项均优于 SyN，胸部两项均由 SyN 领先，腹部结果随指标而异。</li>
+<li>模型耗时为 GPU 前向时间，SyN 耗时为原评估中的 ANTs 求解时间，原看板未明确这一组 SyN 的硬件。表中展示各部位观测值。</li>
+    </ul>
+  </main>
+</body>
+</html>

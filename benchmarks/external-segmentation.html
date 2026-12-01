@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="汇总来自瑞金与泰和的 7 例外部测试。以医生勾画为参考，在统一物理网格上评估器官分割。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>瑞金与泰和外部测试 · 自动勾画精度与耗时 | 袁心辰</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="wrap benchmark">
+    <p class="benchmark-back"><a href="../zh.html#experience">返回工作经历</a> · <a href="../index.html#experience" lang="en">English homepage</a></p>
+    <h1>瑞金与泰和外部测试 · 自动勾画精度与耗时</h1>
+    <p>汇总来自瑞金与泰和的 7 例外部测试。以医生勾画为参考，在统一物理网格上评估器官分割。</p>
+    <div class="table-scroll" role="region" aria-label="五种方案在共同可评标注部位的精度" tabindex="0">
+      <table>
+        <caption>五种方案在共同可评标注部位的精度</caption>
+        <thead><tr><th scope="col">方案</th><th scope="col">宏平均 Dice（96 个部位）</th><th scope="col">平均 HD95（86 个部位，mm）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">NV-Segment 微调版</th><td>0.7913</td><td>9.94</td></tr>
+<tr><th scope="row">VoxTell</th><td>0.7264</td><td>20.93</td></tr>
+<tr><th scope="row">人工勾画对照</th><td>0.7620</td><td>10.18</td></tr>
+<tr><th scope="row">CADS</th><td>0.7415</td><td>10.47</td></tr>
+<tr><th scope="row">NV-Segment 旧版</th><td>0.6269</td><td>28.47</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div class="table-scroll" role="region" aria-label="NVIDIA L40 批处理耗时" tabindex="0">
+      <table>
+        <caption>NVIDIA L40 批处理耗时</caption>
+        <thead><tr><th scope="col">方案</th><th scope="col">计时例数</th><th scope="col">计时结构数</th><th scope="col">原始耗时（秒/结构）</th><th scope="col">扣除开销后估算（秒/结构）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">NV-Segment 微调版</th><td>7</td><td>115</td><td>3.12</td><td>0.52</td></tr>
+<tr><th scope="row">VoxTell</th><td>6</td><td>155</td><td>4.14</td><td>1.54</td></tr>
+<tr><th scope="row">CADS</th><td>7</td><td>109</td><td>12.88</td><td>10.28</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>统计口径</h2>
+    <ul class="benchmark-notes">
+      <li>医生参考共 162 个部位标注，涵盖 88 个不同器官名称。精度只比较五种方法共同可评的部位，Dice 和 HD95 各用自己的共同子集。</li>
+<li>耗时为批处理或服务日志耗时折合每个输出结构，计时例数及输出结构数随方法而异。估算列由原始耗时减去看板中设定的每结构 2.60 秒固定开销。</li>
+<li>微调版批处理实测折合 3.12 秒/结构，VoxTell 为 4.14 秒/结构。看板没有可用于同口径比较的旧版耗时日志。</li>
+    </ul>
+  </main>
+</body>
+</html>
