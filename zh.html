@@ -60,8 +60,8 @@
         </li>
       </ul>
       <ul class="work-details">
-        <li><strong>深度学习形变配准。</strong>独立负责放疗计划系统（TPS）的形变配准模块。CT–CBCT 盆腔测试中，较 SyN 的 Dice 从 0.8982 提升至 0.9087，HD95 从 4.68 mm 降至 4.21 mm。相较 GPU 版 SyN，盆腔计算耗时从 3.37 秒降至 1.63 秒，胸部从 9.70 秒降至 1.03 秒。CT–MR 盆腔测试中，较 ANTs SyN 的 Dice 从 0.7067 提升至 0.8381，HD95 从 9.89 mm 降至 6.93 mm。<a href="benchmarks/cbct-registration.html">CT–CBCT 配准看板</a> · <a href="benchmarks/ctmr-registration.html">CT–MR 配准看板</a></li>
-        <li><strong>深度学习自动勾画。</strong>独立负责放疗 TPS 自动勾画模块。基于来自瑞金与泰和的 7 例外部测试，以医生勾画为参考。相较旧版，96 个共同可评标注部位的宏平均 Dice 从 0.6269 提升至 0.7913，86 个共同可评部位的平均 HD95 从 28.47 mm 降至 9.94 mm。在 NVIDIA L40 上，测得的批处理耗时折合 3.12 秒/结构（含 I/O），VoxTell 为 4.14 秒/结构。<a href="benchmarks/external-segmentation.html">外部分割看板</a></li>
+        <li><strong>深度学习形变配准。</strong>独立负责放疗计划系统（TPS）的形变配准模块。五个解剖部位等权平均，以下数值依次为深度学习 / SyN。CT–CBCT 的 NCC 为 0.8578 / 0.8804，MI 为 0.8711 / 0.9352。CT–MR 按各部位默认模型配置汇总，NCC 为 0.4146 / 0.3585，MI 为 0.7826 / 0.8450。全链路时长未记录。<a href="benchmarks/cbct-registration.html">CT–CBCT 配准看板</a> · <a href="benchmarks/ctmr-registration.html">CT–MR 配准看板</a></li>
+        <li><strong>深度学习自动勾画。</strong>独立负责放疗 TPS 自动勾画模块。7 例外部测试以医生勾画为参考，宏平均 Dice 为 0.7913（96 个共同可评部位），平均 HD95 为 9.94 mm（86 个共同可评部位）。NVIDIA L40 上，从首个到最后一个掩膜写出的批处理窗口为 359 秒（7 例、115 个结构），折合 3.12 秒/结构。全链路时长未记录。<a href="benchmarks/external-segmentation.html">外部分割看板</a></li>
         <li><strong>AI 自动剂量规划。</strong>独立负责放疗 TPS 的 AI 自动剂量模块。</li>
       </ul>
       <h3>教育经历</h3>
